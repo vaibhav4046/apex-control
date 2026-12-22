@@ -3,17 +3,17 @@
 - **Project:** Apex Control
 - **Event:** Build Break
 - **What it does:** A live remote control for AI agents that work on your own computer: start a goal, watch each worker, read the diff, then approve or stop it.
-- **Live app:** not deployed
-- **Repo:** none
-- **Frontend:** not deployed
-- **Convex deployment:** not deployed
+- **Live app:** https://dutiful-warbler-184.convex.site
+- **Repo:** https://github.com/vaibhav4046/apex-control
+- **Frontend:** Convex static hosting
+- **Convex deployment:** dutiful-warbler-184 (production)
 - **Components:** @convex-dev/rate-limiter, @convex-dev/static-hosting
 - **Partner stack:** convex, workos, sentry
 - **Convex features:** schema, indexes, queries, mutations, actions, HTTP actions, scheduled functions, realtime queries
 - **Auth:** WorkOS
 - **AI models:** none
 - **Started:** 2026-12-22T20:30:04Z
-- **Last updated:** 2026-12-22T21:00:19Z
+- **Last updated:** 2026-12-22T21:18:17Z
 
 ## Partner evidence
 
@@ -49,3 +49,8 @@ Added an import for a real recorded run, component tests, automatic accessibilit
 protocol document. Lowered the poll rate without a run and put a daily cap on the public replay. Added
 the `/login` route that WorkOS asks for (`scripts/import-recording.mjs`, `tests/screens.test.tsx`,
 `docs/PROTOCOL.md`).
+
+### 2026-12-22 - first deploy
+Deployed the functions and the page to a Convex production deployment and made the repository public. Opened the
+public page in a browser and started the sample run without an account: the workers and the log changed live, and
+the console showed no errors. WorkOS sign-in and Sentry reports are still off, because their keys are not set.
