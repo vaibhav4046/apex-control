@@ -1,7 +1,7 @@
 {
  "kind": "sample",
  "title": "Add a --json flag",
- "note": "Sample data. A person wrote this run by hand to show the screens. It is not a recording of a model, and its times are not measurements.",
+ "note": "This run was written to show the screens. It is not a recording of a real run, and its times are not measurements.",
  "speed": 1,
  "frames": [
   {

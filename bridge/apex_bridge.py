@@ -53,8 +53,6 @@ SECRET = re.compile(
 ABSOLUTE_PATH = re.compile(
     r"(?<![\w/])(?:[A-Za-z]:[\\/]+[^\s\"'<>|,;)]*|/(?:home|Users|root|tmp|var|mnt|private|opt)/[^\s\"'<>|,;)]*)"
 )
-
-
 USER_FOLDER = re.compile(r"(?<![\w.])(?:[A-Za-z]:)?[\\/]+(?:home|Users)[\\/]+\w")
 
 
@@ -95,7 +93,7 @@ def hide_folders(text: str, root: str) -> str:
     for folder, label in ((root, "<project>"), (str(Path.home()), "~")):
         parts = [re.escape(part) for part in re.split(r"[\\/]+", folder.rstrip("\\/"))]
         if len(parts) > 1:
-            text = re.sub(r"[\\/]+".join(parts), lambda _: label, text, flags=re.IGNORECASE)
+            text = re.sub(r"[\\/]+".join(parts), label, text, flags=re.IGNORECASE)
     return text
 
 

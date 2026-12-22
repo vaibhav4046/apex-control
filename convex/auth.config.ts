@@ -1,10 +1,19 @@
 import type { AuthConfig } from "convex/server";
 import { env } from "./_generated/server";
 
-declare const process: { env: Record<string, string | undefined> };
+/**
+ * Reading an unset variable throws in this file, and "in" is always false here,
+ * so a caught error is the only way to make a variable optional.
+ */
+function optional(read: () => string | undefined): string | undefined {
+  try {
+    return read();
+  } catch {
+    return undefined;
+  }
+}
 
-// Reading an unset variable here stops the deploy, so ask if it exists first.
-const clientId = "WORKOS_CLIENT_ID" in process.env ? env.WORKOS_CLIENT_ID : undefined;
+const clientId = optional(() => env.WORKOS_CLIENT_ID);
 const jwks = `https://api.workos.com/sso/jwks/${clientId}`;
 
 const workos: AuthConfig["providers"] = clientId
@@ -27,14 +36,15 @@ const workos: AuthConfig["providers"] = clientId
 
 // A test key is accepted only by a backend that runs on this computer.
 const isLocalBackend = /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(env.CONVEX_CLOUD_URL);
+const testJwks = isLocalBackend ? optional(() => env.LOCAL_TEST_JWKS) : undefined;
 const localTest: AuthConfig["providers"] =
-  isLocalBackend && "LOCAL_TEST_JWKS" in process.env && env.LOCAL_TEST_JWKS
+  testJwks
     ? [
         {
           type: "customJwt",
           issuer: "https://local-test.invalid",
           algorithm: "RS256",
-          jwks: env.LOCAL_TEST_JWKS,
+          jwks: testJwks,
           applicationID: "apex-control-local-test",
         },
       ]
