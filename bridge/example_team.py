@@ -28,7 +28,7 @@ class ExampleTeam:
         self._started = time.monotonic()
         self._stop = threading.Event()
         self._lock = threading.Lock()
-        self._text = ""
+        self._old = self._text = ""
         self._run: dict[str, Any] = {
             "id": uuid.uuid4().hex, "state": "planning", "goal": goal, "check": check,
             "check_ok": None, "phase_model": "example team, no model", "elapsed_s": 0, "tok_s": None,
@@ -43,6 +43,9 @@ class ExampleTeam:
         self._set(state="stopped")
 
     def apply(self) -> None:
+        # The person approved a change to the old text. Never write over newer work.
+        if self._read(self._folder) != self._old:
+            raise RuntimeError(f"{FILE} changed after the run")
         (self._folder / FILE).write_text(self._text, encoding="utf-8", newline="\n")
         self._set(applied=True)
         self._log("The change is in the project.")
@@ -83,7 +86,7 @@ class ExampleTeam:
             return
         self._set(state="working")
         self._task("running")
-        old = (copy / FILE).read_text(encoding="utf-8") if (copy / FILE).exists() else ""
+        old = self._old = self._read(copy)
         self._text = f"{old}- {' '.join(self._goal.split())}\n"
         (copy / FILE).write_text(self._text, encoding="utf-8", newline="\n")
         self._log(f"{FILE} is written in the copy.")
@@ -104,6 +107,10 @@ class ExampleTeam:
             report=f"{FILE} has one new line with the goal.",
         )
         self._log("Done. The project is unchanged until you approve.")
+
+    @staticmethod
+    def _read(folder: Path) -> str:
+        return (folder / FILE).read_text(encoding="utf-8") if (folder / FILE).exists() else ""
 
     def _run_check(self, copy: Path) -> bool | None:
         if not self._check:

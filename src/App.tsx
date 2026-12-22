@@ -2,7 +2,7 @@ import { useConvexAuth } from "convex/react";
 import { useEffect } from "react";
 import { ConnectionNote, Link, Loading, Message } from "./components/ui";
 import { repoUrl } from "./config";
-import { usePath } from "./lib/router";
+import { navigate, usePath } from "./lib/router";
 import { Cockpit } from "./screens/Cockpit";
 import { Landing } from "./screens/Landing";
 import { RunScreen } from "./screens/RunScreen";
@@ -60,6 +60,20 @@ function SignInMismatch() {
   );
 }
 
+/** WorkOS opens this address when a sign-in did not start here, for example from an email. */
+function StartSignIn() {
+  const { mode, signIn } = useSession();
+  useEffect(() => {
+    if (mode === "workos") signIn();
+    else navigate("/", { replace: true });
+  }, [mode, signIn]);
+  return (
+    <main className="page">
+      <Loading label="Opening the sign-in page" />
+    </main>
+  );
+}
+
 function Screen({ path }: { path: string }) {
   const { isAuthenticated, isLoading } = useConvexAuth();
   const runId = /^\/run\/([\w-]{1,64})$/.exec(path)?.[1];
@@ -72,6 +86,7 @@ function Screen({ path }: { path: string }) {
       </main>
     );
   }
+  if (path === "/login") return <StartSignIn />;
   if (path !== "/") {
     return (
       <Message title="There is no page here">

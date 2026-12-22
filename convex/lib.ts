@@ -1,5 +1,5 @@
 import { ConvexError } from "convex/values";
-import { RateLimiter, MINUTE } from "@convex-dev/rate-limiter";
+import { HOUR, MINUTE, RateLimiter } from "@convex-dev/rate-limiter";
 import { components } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
 import type { ActionCtx, MutationCtx, QueryCtx } from "./_generated/server";
@@ -10,7 +10,9 @@ export const limiter = new RateLimiter(components.rateLimiter, {
   pairAttempt: { kind: "fixed window", rate: 120, period: MINUTE },
   bridge: { kind: "token bucket", rate: 240, period: MINUTE },
   command: { kind: "token bucket", rate: 12, period: MINUTE },
-  replay: { kind: "token bucket", rate: 60, period: MINUTE },
+  // Shared by all visitors. The daily cap keeps an abuser from using up the plan.
+  replay: { kind: "token bucket", rate: 30, period: MINUTE },
+  replayDay: { kind: "fixed window", rate: 1500, period: 24 * HOUR },
 });
 
 /** Error with a message that is safe to show. Convex hides the text of other errors. */
@@ -43,7 +45,7 @@ export async function visibleRun(
 
 export async function limitOrFail(
   ctx: MutationCtx,
-  name: "pairCode" | "command" | "replay",
+  name: "pairCode" | "command" | "replay" | "replayDay",
   key?: string,
 ) {
   const { ok, retryAfter } = await limiter.limit(ctx, name, { key });

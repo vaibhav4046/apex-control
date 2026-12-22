@@ -30,8 +30,9 @@ export function SessionProvider({ client, children }: { client: ConvexReactClien
     <AuthKitProvider
       clientId={workosClientId}
       redirectUri={`${window.location.origin}/callback`}
-      // See docs/LAUNCH.md: only for a WorkOS staging key on a hosted address.
-      {...(import.meta.env.VITE_WORKOS_DEV_MODE === "true" ? { devMode: true } : {})}
+      // WorkOS asks for this without a custom sign-in domain: a browser blocks its cookie on
+      // this address. The refresh token is then in local storage, behind the content policy.
+      devMode
       // Always go home. The state value in the address is not signed, so it is ignored.
       onRedirectCallback={() => navigate("/", { replace: true })}
     >

@@ -36,7 +36,9 @@ from urllib.parse import urlsplit
 import httpx
 
 CONFIG = Path.home() / ".apex-control" / "bridge.json"
-POLL_S = 2.0
+# Each poll costs function calls on the server, so ask less often without a run.
+POLL_ACTIVE_S = 2.0
+POLL_IDLE_S = 5.0
 MAX_BACKOFF_S = 30.0
 MAX_DIFF_BYTES = 400_000
 LOG_BATCH = 100
@@ -316,20 +318,24 @@ class Bridge:
     # --- loop --------------------------------------------------------------------
 
     def run_forever(self, sleep: Callable[[float], None] = time.sleep) -> None:
-        delay, greeted = POLL_S, False
+        delay, greeted = POLL_IDLE_S, False
         while True:
             try:
                 if not greeted:
                     self.hello()
                     greeted = True
                 self.tick()
-                delay = POLL_S
+                delay = POLL_IDLE_S
             except httpx.HTTPError as error:
                 print(f"connection problem, next try in {delay:.0f} s: {error}", file=sys.stderr)
                 sleep(delay)
                 delay = min(delay * 2, MAX_BACKOFF_S)
                 continue
-            sleep(POLL_S)
+            sleep(self.wait_s())
+
+    def wait_s(self) -> float:
+        active = self._team is not None and self._team.snapshot()["state"] in ACTIVE
+        return POLL_ACTIVE_S if active else POLL_IDLE_S
 
     def close(self) -> None:
         """Stop an active run, so no agent works after the bridge is gone."""

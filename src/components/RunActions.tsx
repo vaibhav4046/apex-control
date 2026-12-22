@@ -88,7 +88,7 @@ export function Review({
             <p className="muted">
               {offline
                 ? "The computer is offline, so it cannot apply the change now."
-                : "The computer applies this diff only. If its files changed, it refuses."}
+                : "The computer applies only the diff with this number."}
             </p>
           </>
         )}

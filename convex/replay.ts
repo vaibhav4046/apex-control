@@ -33,6 +33,7 @@ export const start = mutation({
   args: {},
   handler: async (ctx): Promise<Id<"runs">> => {
     await limitOrFail(ctx, "replay");
+    await limitOrFail(ctx, "replayDay");
     const runId = await writeFrame(ctx, null, 0);
     await ctx.scheduler.runAfter(L.REPLAY_TTL, internal.runs.purge, { runId });
     await scheduleFrame(ctx, runId, 1);

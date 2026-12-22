@@ -269,8 +269,17 @@ def test_the_loop_waits_longer_after_errors_and_ends_when_unpaired(world):
 
     with pytest.raises(ab.Unpaired):
         bridge.run_forever(sleep)
-    assert waits == [2, 4, 8, 2]
+    assert waits == [5, 10, 20, 5]
     assert server.hellos == [{"projects": ["ledger", "quiet"], "run_id": None}]
+
+
+def test_the_loop_asks_more_often_while_a_run_is_active(world):
+    server, bridge, teams = world
+    assert bridge.wait_s() == 5
+    start(server, bridge)
+    assert bridge.wait_s() == 2
+    finish(teams[0])
+    assert bridge.wait_s() == 5
 
 
 def test_close_stops_an_active_run(world):
@@ -334,7 +343,10 @@ def test_the_example_team_changes_the_project_only_after_apply(tmp_path):
     team.start()
     done = wait_for(team, "done")
     assert done["check_ok"] is True and "+- second" in done["diff"]
-    assert (tmp_path / "NOTES.md").read_text(encoding="utf-8") == "- first\n"
+    (tmp_path / "NOTES.md").write_text("- newer work\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="changed after the run"):
+        team.apply()
+    (tmp_path / "NOTES.md").write_text("- first\n", encoding="utf-8")
     team.apply()
     assert (tmp_path / "NOTES.md").read_text(encoding="utf-8") == "- first\n- second\n"
 

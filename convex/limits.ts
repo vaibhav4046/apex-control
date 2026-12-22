@@ -5,7 +5,7 @@ export const PAIR_CODE_TTL = 10 * MINUTE;
 export const COMMAND_TTL = { start: 2 * MINUTE, stop: MINUTE, apply: 2 * MINUTE };
 /** Time a computer has to report a result after it claims a command. */
 export const RESULT_TTL = 5 * MINUTE;
-/** The bridge polls every 2 s. After this much silence the computer is offline. */
+/** The bridge polls every 2 to 5 s. After this much silence the computer is offline. */
 export const OFFLINE_AFTER = 45 * SECOND;
 /** Write "last seen" at most this often. */
 export const HEARTBEAT_EVERY = 15 * SECOND;

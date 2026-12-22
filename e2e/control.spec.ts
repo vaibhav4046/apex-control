@@ -1,8 +1,11 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { spawn, type ChildProcess } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+// @ts-expect-error a plain JavaScript file without types
+import { importRecording } from "../scripts/import-recording.mjs";
 
 const HOSTED = "http://127.0.0.1:3211";
 const DEV = "http://localhost:5173";
@@ -16,6 +19,12 @@ async function shot(page: Page, name: string, fullPage = false) {
 
 async function noSideScroll(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+}
+
+/** Automatic rules of WCAG 2.2 A and AA, which include the text contrast. */
+async function accessible(page: Page) {
+  const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(violations.map(({ id, nodes }) => [id, nodes.map((node) => node.html)])).toEqual([]);
 }
 
 function collectErrors(page: Page, errors: string[] = []) {
@@ -34,6 +43,7 @@ test("a visitor without an account follows the sample run on two screens and app
   await phone.goto(HOSTED);
   await noSideScroll(phone);
   await shot(phone, "landing-phone");
+  await accessible(phone);
   await phone.getByRole("button", { name: "Watch the sample run" }).click();
   await expect(phone.getByRole("heading", { level: 1 })).toContainText("--json");
   await expect(phone.getByText("Sample data", { exact: true })).toBeVisible();
@@ -44,12 +54,14 @@ test("a visitor without an account follows the sample run on two screens and app
   await noSideScroll(phone);
   await expect(desk.locator(".worker-done")).toHaveCount(1, { timeout: 40_000 });
   await shot(desk, "run-desktop");
+  await accessible(desk);
   await shot(phone, "run-phone");
 
   const approve = phone.getByRole("button", { name: "Approve and apply" });
   await expect(approve).toBeEnabled({ timeout: 70_000 });
   await noSideScroll(phone);
   await shot(phone, "review-phone", true);
+  await accessible(phone);
   await shot(desk, "review-desktop", true);
   await approve.click();
   await expect(desk.locator(".fact-state")).toContainText("Applied");
@@ -102,15 +114,18 @@ test("an owner pairs a real bridge, starts a goal, approves the diff, and sees i
   const code = await page.locator(".pair-code").innerText();
   await noSideScroll(page);
   await shot(page, "pair-phone", true);
+  await accessible(page);
 
   await finished(python("pair", code, "--server", HOSTED, "--name", "Test-laptop"));
   await finished(python("offer", "notes", project, "--check", "exit 0", "--share-diff"));
-  let bridge = python("run", "--team", "example_team:make_team");
+  const record = join(folder, "run.jsonl");
+  let bridge = python("run", "--team", "example_team:make_team", "--record", record);
   try {
     await expect(page.getByText("Offers notes")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText("Online", { exact: true })).toBeVisible();
     await page.getByLabel("What should the team do?").fill("Write down the release date");
     await shot(page, "cockpit-phone", true);
+    await accessible(page);
     await page.getByRole("button", { name: "Start", exact: true }).click();
 
     // The page opens the live run by itself when the computer answers.
@@ -128,6 +143,11 @@ test("an owner pairs a real bridge, starts a goal, approves the diff, and sees i
     expect(readFileSync(join(project, "NOTES.md"), "utf8")).toBe("- first note\n- Write down the release date\n");
     await expect(page.getByText("You approved it at")).toBeVisible();
 
+    // The record of this run can replace the sample on the public page.
+    const { frames } = importRecording(readFileSync(record, "utf8"), { title: "Test", isRecord: true });
+    expect(frames.at(-1).snapshot).toMatchObject({ state: "done", applied: false });
+    expect(JSON.stringify(frames)).toContain("Write down the release date");
+
     // Without a sign-in the same address shows nothing.
     const stranger = await (await browser.newContext()).newPage();
     await stranger.goto(page.url().replace(DEV, HOSTED));
@@ -135,6 +155,7 @@ test("an owner pairs a real bridge, starts a goal, approves the diff, and sees i
 
     stopTree(bridge);
     await expect(page.getByText("Test-laptop is offline")).toBeVisible({ timeout: 75_000 });
+    await page.evaluate(() => scrollTo(0, 0));
     await shot(page, "offline-phone");
     bridge = python("run", "--team", "example_team:make_team");
     await expect(page.getByText("Test-laptop is offline")).toBeHidden({ timeout: 30_000 });

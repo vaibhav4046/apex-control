@@ -106,7 +106,9 @@ function Facts({ run }: { run: Run }) {
     <dl className="facts">
       <div className={`fact-state state-${run.state}`}>
         <dt>State</dt>
-        <dd role="status">{run.applied ? "Applied" : runLabel[run.state]}</dd>
+        <dd>
+          <span role="status">{run.applied ? "Applied" : runLabel[run.state]}</span>
+        </dd>
       </div>
       <div>
         <dt>Time</dt>
