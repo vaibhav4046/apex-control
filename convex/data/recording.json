@@ -1,0 +1,1321 @@
+{
+ "kind": "sample",
+ "title": "Add a --json flag",
+ "note": "Sample data. A person wrote this run by hand to show the screens. It is not a recording of a model, and its times are not measurements.",
+ "speed": 1,
+ "frames": [
+  {
+   "at_s": 0,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "planning",
+    "check_ok": null,
+    "phase_model": "Planner",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 0,
+    "tok_s": null,
+    "tasks": [],
+    "log": [
+     {
+      "at": 0,
+      "text": "Goal received."
+     },
+     {
+      "at": 0,
+      "text": "The planner reads the project."
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 4,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "planning",
+    "check_ok": null,
+    "phase_model": "Planner",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 4,
+    "tok_s": null,
+    "tasks": [],
+    "log": [
+     {
+      "at": 4,
+      "text": "4 source files, 1 test file."
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 8,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "working",
+    "check_ok": null,
+    "phase_model": "Workers",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 8,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "waiting",
+      "summary": ""
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "waiting",
+      "summary": ""
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "waiting",
+      "summary": ""
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "waiting",
+      "summary": ""
+     }
+    ],
+    "log": [
+     {
+      "at": 8,
+      "text": "Plan ready: 4 parts, 2 can start now."
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 10,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "working",
+    "check_ok": null,
+    "phase_model": "Workers",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 10,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "running",
+      "summary": ""
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "waiting",
+      "summary": ""
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "waiting",
+      "summary": ""
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "running",
+      "summary": ""
+     }
+    ],
+    "log": [
+     {
+      "at": 10,
+      "text": "json: started in its own copy."
+     },
+     {
+      "at": 10,
+      "text": "docs: started in its own copy."
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 15,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "working",
+    "check_ok": null,
+    "phase_model": "Workers",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 15,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "running",
+      "summary": ""
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "waiting",
+      "summary": ""
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "waiting",
+      "summary": ""
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "running",
+      "summary": ""
+     }
+    ],
+    "log": [
+     {
+      "at": 15,
+      "text": "json: edits ledger/report.py"
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 18,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "working",
+    "check_ok": null,
+    "phase_model": "Workers",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 18,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "running",
+      "summary": ""
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "waiting",
+      "summary": ""
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "waiting",
+      "summary": ""
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "checking",
+      "summary": ""
+     }
+    ],
+    "log": [
+     {
+      "at": 18,
+      "text": "docs: check runs."
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 20,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "working",
+    "check_ok": null,
+    "phase_model": "Workers",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 20,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "running",
+      "summary": ""
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "waiting",
+      "summary": ""
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "waiting",
+      "summary": ""
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "The README shows the new command."
+     }
+    ],
+    "log": [
+     {
+      "at": 20,
+      "text": "docs: check passed."
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 23,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "working",
+    "check_ok": null,
+    "phase_model": "Workers",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 23,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "checking",
+      "summary": ""
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "waiting",
+      "summary": ""
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "waiting",
+      "summary": ""
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "The README shows the new command."
+     }
+    ],
+    "log": [
+     {
+      "at": 23,
+      "text": "json: check runs."
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 25,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "working",
+    "check_ok": null,
+    "phase_model": "Workers",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 25,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "as_json returns the monthly totals in cents."
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "running",
+      "summary": ""
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "waiting",
+      "summary": ""
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "The README shows the new command."
+     }
+    ],
+    "log": [
+     {
+      "at": 25,
+      "text": "json: check passed."
+     },
+     {
+      "at": 25,
+      "text": "flag: started in its own copy."
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 30,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "working",
+    "check_ok": null,
+    "phase_model": "Workers",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 30,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "as_json returns the monthly totals in cents."
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "running",
+      "summary": ""
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "waiting",
+      "summary": ""
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "The README shows the new command."
+     }
+    ],
+    "log": [
+     {
+      "at": 30,
+      "text": "flag: edits ledger/cli.py"
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 33,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "working",
+    "check_ok": null,
+    "phase_model": "Workers",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 33,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "as_json returns the monthly totals in cents."
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "checking",
+      "summary": ""
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "waiting",
+      "summary": ""
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "The README shows the new command."
+     }
+    ],
+    "log": [
+     {
+      "at": 33,
+      "text": "flag: check runs."
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 35,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "working",
+    "check_ok": null,
+    "phase_model": "Workers",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 35,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "as_json returns the monthly totals in cents."
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "done",
+      "summary": "The command prints JSON when --json is given."
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "running",
+      "summary": ""
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "The README shows the new command."
+     }
+    ],
+    "log": [
+     {
+      "at": 35,
+      "text": "flag: check passed."
+     },
+     {
+      "at": 35,
+      "text": "test: started in its own copy."
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 39,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "working",
+    "check_ok": null,
+    "phase_model": "Workers",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 39,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "as_json returns the monthly totals in cents."
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "done",
+      "summary": "The command prints JSON when --json is given."
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "running",
+      "summary": ""
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "The README shows the new command."
+     }
+    ],
+    "log": [
+     {
+      "at": 39,
+      "text": "test: writes tests/test_json.py"
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 42,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "working",
+    "check_ok": null,
+    "phase_model": "Workers",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 42,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "as_json returns the monthly totals in cents."
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "done",
+      "summary": "The command prints JSON when --json is given."
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "checking",
+      "summary": ""
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "The README shows the new command."
+     }
+    ],
+    "log": [
+     {
+      "at": 42,
+      "text": "test: check runs."
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 44,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "working",
+    "check_ok": null,
+    "phase_model": "Workers",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 44,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "as_json returns the monthly totals in cents."
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "done",
+      "summary": "The command prints JSON when --json is given."
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "running",
+      "summary": ""
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "The README shows the new command."
+     }
+    ],
+    "log": [
+     {
+      "at": 44,
+      "text": "test: check failed. The test expected dollars, the code gives cents."
+     },
+     {
+      "at": 44,
+      "text": "test: second attempt."
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 49,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "working",
+    "check_ok": null,
+    "phase_model": "Workers",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 49,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "as_json returns the monthly totals in cents."
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "done",
+      "summary": "The command prints JSON when --json is given."
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "checking",
+      "summary": ""
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "The README shows the new command."
+     }
+    ],
+    "log": [
+     {
+      "at": 49,
+      "text": "test: check runs."
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 51,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "working",
+    "check_ok": null,
+    "phase_model": "Workers",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 51,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "as_json returns the monthly totals in cents."
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "done",
+      "summary": "The command prints JSON when --json is given."
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "done",
+      "summary": "Two tests: the totals and the flag."
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "The README shows the new command."
+     }
+    ],
+    "log": [
+     {
+      "at": 51,
+      "text": "test: check passed."
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 53,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "reviewing",
+    "check_ok": null,
+    "phase_model": "Reviewer",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 53,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "as_json returns the monthly totals in cents."
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "done",
+      "summary": "The command prints JSON when --json is given."
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "done",
+      "summary": "Two tests: the totals and the flag."
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "The README shows the new command."
+     }
+    ],
+    "log": [
+     {
+      "at": 53,
+      "text": "All parts merged into one copy."
+     },
+     {
+      "at": 53,
+      "text": "Final check runs."
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 57,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "reviewing",
+    "check_ok": true,
+    "phase_model": "Reviewer",
+    "report": "",
+    "applied": false,
+    "elapsed_s": 57,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "as_json returns the monthly totals in cents."
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "done",
+      "summary": "The command prints JSON when --json is given."
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "done",
+      "summary": "Two tests: the totals and the flag."
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "The README shows the new command."
+     }
+    ],
+    "log": [
+     {
+      "at": 57,
+      "text": "Final check passed: 3 tests."
+     }
+    ]
+   }
+  },
+  {
+   "at_s": 60,
+   "snapshot": {
+    "id": "sample-1",
+    "project": "ledger",
+    "goal": "Add a --json flag that prints the monthly totals, and test it",
+    "check": "python -m pytest -q",
+    "state": "done",
+    "check_ok": true,
+    "phase_model": "Reviewer",
+    "report": "The report command has a --json flag. It prints the monthly totals in cents.\n\nChanged: report.py, cli.py and the README. New: tests/test_json.py with two tests.\n\nNothing is written to the project until a person approves the diff.",
+    "applied": false,
+    "elapsed_s": 60,
+    "tok_s": null,
+    "tasks": [
+     {
+      "id": "json",
+      "title": "Write totals as JSON",
+      "files": [
+       "ledger/report.py"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "as_json returns the monthly totals in cents."
+     },
+     {
+      "id": "flag",
+      "title": "Add the --json flag",
+      "files": [
+       "ledger/cli.py"
+      ],
+      "after": [
+       "json"
+      ],
+      "state": "done",
+      "summary": "The command prints JSON when --json is given."
+     },
+     {
+      "id": "test",
+      "title": "Test the JSON output",
+      "files": [
+       "tests/test_json.py"
+      ],
+      "after": [
+       "json",
+       "flag"
+      ],
+      "state": "done",
+      "summary": "Two tests: the totals and the flag."
+     },
+     {
+      "id": "docs",
+      "title": "Describe the flag",
+      "files": [
+       "README.md"
+      ],
+      "after": [],
+      "state": "done",
+      "summary": "The README shows the new command."
+     }
+    ],
+    "log": [
+     {
+      "at": 60,
+      "text": "Done. Waiting for a person to read the diff."
+     }
+    ],
+    "diff": "diff --git a/README.md b/README.md\nindex 9d1b3a5..b4cdcf6 100644\n--- a/README.md\n+++ b/README.md\n@@ -3,3 +3,7 @@\n Monthly totals from a CSV file.\n \n     python -m ledger.cli entries.csv\n+\n+Use `--json` for totals in cents:\n+\n+    python -m ledger.cli entries.csv --json\ndiff --git a/ledger/cli.py b/ledger/cli.py\nindex 6d432ff..eef2e98 100644\n--- a/ledger/cli.py\n+++ b/ledger/cli.py\n@@ -1,7 +1,7 @@\n import argparse\n import csv\n \n-from ledger.report import as_text\n+from ledger.report import as_json, as_text\n \n \n def load(path):\n@@ -12,8 +12,10 @@ def load(path):\n def main(argv=None):\n     parser = argparse.ArgumentParser(prog=\"ledger\")\n     parser.add_argument(\"file\")\n+    parser.add_argument(\"--json\", action=\"store_true\", help=\"print totals in cents as JSON\")\n     args = parser.parse_args(argv)\n-    print(as_text(load(args.file)))\n+    render = as_json if args.json else as_text\n+    print(render(load(args.file)))\n \n \n if __name__ == \"__main__\":\ndiff --git a/ledger/report.py b/ledger/report.py\nindex e43f2c4..c4a007d 100644\n--- a/ledger/report.py\n+++ b/ledger/report.py\n@@ -1,5 +1,7 @@\n \"\"\"Monthly totals for a list of entries.\"\"\"\n \n+import json\n+\n \n def totals(entries):\n     result = {}\n@@ -11,3 +13,8 @@ def totals(entries):\n \n def as_text(entries):\n     return \"\\n\".join(f\"{month}  {cents / 100:.2f}\" for month, cents in totals(entries).items())\n+\n+\n+def as_json(entries):\n+    \"\"\"Totals in cents, so a reader never has to round.\"\"\"\n+    return json.dumps({\"unit\": \"cents\", \"months\": totals(entries)}, indent=2)\ndiff --git a/tests/test_json.py b/tests/test_json.py\nnew file mode 100644\nindex 0000000..c9312d8\n--- /dev/null\n+++ b/tests/test_json.py\n@@ -0,0 +1,16 @@\n+import json\n+\n+from ledger.cli import main\n+from ledger.report import as_json\n+\n+\n+def test_json_totals_are_cents():\n+    entries = [{\"date\": \"2026-01-03\", \"cents\": 1250}, {\"date\": \"2026-01-20\", \"cents\": 750}]\n+    assert json.loads(as_json(entries)) == {\"unit\": \"cents\", \"months\": {\"2026-01\": 2000}}\n+\n+\n+def test_json_flag(tmp_path, capsys):\n+    source = tmp_path / \"entries.csv\"\n+    source.write_text(\"date,cents\\n2026-02-01,-300\\n\", encoding=\"utf-8\")\n+    main([str(source), \"--json\"])\n+    assert json.loads(capsys.readouterr().out)[\"months\"] == {\"2026-02\": -300}\n"
+   }
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+  "name": "apex-control",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:convex": "convex dev",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b && tsc -p convex --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:bridge": "uv run --no-project --with httpx==0.28.1 --with pytest==9.0.2 python -m pytest bridge -q",
+    "e2e": "playwright test",
+    "import-recording": "node scripts/import-recording.mjs",
+    "deploy": "static-hosting deploy"
+  },
+  "dependencies": {
+    "@convex-dev/rate-limiter": "0.5.0",
+    "@convex-dev/static-hosting": "0.2.2",
+    "@convex-dev/workos": "0.0.3",
+    "@fontsource-variable/archivo": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@sentry/react": "11.29.0",
+    "@workos-inc/authkit-react": "0.16.3",
+    "convex": "1.52.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@convex-dev/eslint-plugin": "6.0.1",
+    "@edge-runtime/vm": "5.0.0",
+    "@playwright/test": "1.66.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "convex-test": "0.0.76",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "jsdom": "31.3.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}
